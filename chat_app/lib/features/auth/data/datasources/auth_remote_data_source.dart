@@ -39,6 +39,8 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         );
         if (res.statusCode == 200) {
           final data = json.decode(res.body);
+          final userId = data['data']['_id'];
+          storage.write(key: 'user_id', value: userId);
           return UserModel.fromJson(data);
         } else {
           throw Exception(

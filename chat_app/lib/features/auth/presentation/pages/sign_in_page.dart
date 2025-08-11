@@ -1,9 +1,9 @@
 import 'package:chat_app/core/constants/app_colors.dart';
 import 'package:chat_app/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:chat_app/features/auth/presentation/pages/home_page.dart';
 import 'package:chat_app/features/auth/presentation/pages/sign_up_page.dart';
 import 'package:chat_app/features/auth/presentation/widgets/ecom_component.dart';
 import 'package:chat_app/features/auth/presentation/widgets/text_field_comp.dart';
+import 'package:chat_app/features/chat/presentation/pages/chat_home_page.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,7 +26,7 @@ class _SignInPageState extends State<SignInPage> {
           // Navigate to home page or show success message
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (_) => HomePage()),
+            MaterialPageRoute(builder: (_) => ChatHomePage()),
           );
         } else if (state is ErrorState) {
           // Show error message
@@ -36,9 +36,16 @@ class _SignInPageState extends State<SignInPage> {
         }
       },
       builder: (context, state) {
+        if (state is ErrorState) {
+          return Center(child : Text('failed in login'));
+        }
         if (state is LoadingState) {
           return Center(
-            child: CircularProgressIndicator());
+            child: CircularProgressIndicator(
+              backgroundColor: Colors.grey[200],
+              valueColor: AlwaysStoppedAnimation<Color>(Colors.blue),
+            ),
+          );
         }
         return Scaffold(
           backgroundColor: Colors.white,
@@ -51,7 +58,7 @@ class _SignInPageState extends State<SignInPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 50),
-                  Center(child: EcomComponent(size: 120,)),
+                  Center(child: EcomComponent(size: 120)),
                   const SizedBox(height: 32),
                   Text(
                     'Sign into your account',

@@ -28,3 +28,13 @@ class ErrorState extends AuthState {
   @override
   List<Object?> get props => [message];
 }
+
+// auth_state.dart
+class AuthenticatedState extends AuthState {
+  final String token;
+  const AuthenticatedState(this.token);
+
+  @override
+  List<Object> get props => [token];
+}
+

@@ -169,13 +169,17 @@ class _SignUpPageState extends State<SignUpPage> {
                         );
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.blueButtonColor,
+                        backgroundColor: state is LoadingState ? AppColors.greyShade: AppColors.blueButtonColor,
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(4.0),
                         ),
                       ),
-                      child: const Text('SIGN UP'),
+                      child: state is LoadingState ? SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(),
+                      ) : const Text('SIGN UP'),
                     ),
                   ),
                   const SizedBox(height: 130),

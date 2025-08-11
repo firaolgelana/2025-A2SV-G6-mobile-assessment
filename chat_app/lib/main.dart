@@ -1,8 +1,9 @@
 import 'package:chat_app/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:chat_app/features/auth/presentation/pages/home_page.dart';
 import 'package:chat_app/features/auth/presentation/pages/sign_in_page.dart';
 import 'package:chat_app/features/auth/presentation/pages/sign_up_page.dart';
 import 'package:chat_app/features/auth/presentation/pages/splash_page.dart';
+import 'package:chat_app/features/chat/presentation/bloc/chat_bloc.dart';
+import 'package:chat_app/features/chat/presentation/pages/chat_home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -24,19 +25,21 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => di.sl<AuthBloc>(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => di.sl<AuthBloc>()),
+        BlocProvider(create: (context) => di.sl<ChatBloc>()),
+      ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'Chat App',
         initialRoute: '/',
         routes: {
           '/': (context) => SplashPage(isLoggedIn: isLoggedIn),
-          '/home': (context) => const HomePage(),
+          '/home': (context) => const ChatHomePage(),
           '/login': (context) => const SignInPage(),
           '/signup': (context) => const SignUpPage(),
         },
-       
       ),
     );
   }
