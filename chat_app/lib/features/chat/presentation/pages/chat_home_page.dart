@@ -146,7 +146,7 @@ class _ChatHomePageState extends State<ChatHomePage> {
                 onPressed: () {
                   context.read<AuthBloc>().add(UserLogOut());
                 },
-                child: const Text('logout'),
+                child: const Text('logOut'),
               ),
             );
           }

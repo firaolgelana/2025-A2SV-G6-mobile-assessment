@@ -38,7 +38,7 @@ class _SignUpPageState extends State<SignUpPage> {
         listener: (context, state) {
           if (state is UserLoggedInState) {
             // Navigate to home page or show success message
-            Navigator.of(context).pushReplacementNamed('/home');
+            Navigator.of(context).pushReplacementNamed('/login');
           } else if (state is ErrorState) {
             // Show error message
             ScaffoldMessenger.of(
@@ -136,7 +136,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         if (!checkAgreement) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
-                              content: Text('please check an agreement'),
+                              content: Text('please check an agreement', style: TextStyle(color: Colors.red),),
                             ),
                           );
                         }
@@ -146,7 +146,7 @@ class _SignUpPageState extends State<SignUpPage> {
                             confirmPasswordController.text.isEmpty) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
-                              content: Text('Please fill all fields'),
+                              content: Text('Please fill all fields', style: TextStyle(color: Colors.red),),
                             ),
                           );
                           return;
@@ -155,7 +155,7 @@ class _SignUpPageState extends State<SignUpPage> {
                             confirmPasswordController.text) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
-                              content: Text('Passwords do not match'),
+                              content: Text('Passwords do not match', style: TextStyle(color: Colors.red),),
                             ),
                           );
                           return;

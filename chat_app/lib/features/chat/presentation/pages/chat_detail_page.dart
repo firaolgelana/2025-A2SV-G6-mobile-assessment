@@ -36,7 +36,7 @@ class _Message {
 
 class _ChatDetailPageState extends State<ChatDetailPage> {
   bool _loading = true;
-  String? _chatId; // store chat id from API
+  String? _chatId; 
   String? _error;
 
   final List<_Message> _messages = [];
@@ -100,7 +100,7 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
     });
 
     _controller.clear();
-    // TODO: send message to backend
+    
   }
 
   @override
